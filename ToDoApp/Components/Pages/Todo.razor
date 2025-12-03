@@ -1,0 +1,54 @@
+﻿@page "/todo"
+@rendermode InteractiveServer
+
+<PageTitle>Todo</PageTitle>
+
+<h3>Todo</h3>
+
+<h2 class="badge bg-primary position-relative">
+    Task
+    <span class="position-absolute top-0 start-10 translate-middle badge rounded-pill bg-danger">
+        @items.Count(item => item.IsDone)
+    </span>
+
+</h2>
+<div class="form-group">
+    <input class="form-control" placeholder="New task..." @bind="newTaskTitle" />
+    <button class="btn btn-primary mt-2" @onclick="AddTask">Add Task</button>
+</div>
+<ul style="list-style: none">
+    @foreach(var item in items)
+    {
+        <li>
+            <input type="checkbox" @bind="item.IsDone" />
+            <span style="@(item.IsDone ? "text-decoration: line-through;" : "")">@item.Title</span>
+            <button class="btn btn-sm btn-danger" @onclick="() => items.Remove(item)">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
+                    <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0" />
+                </svg>
+            </button>
+        </li>
+    }
+
+</ul>
+
+
+@code {
+    private string newTaskTitle = string.Empty;
+    private void AddTask()
+    {
+        if (!string.IsNullOrWhiteSpace(newTaskTitle))
+        {
+            items.Add(new TodoItem { Title = newTaskTitle, IsDone = false });
+            newTaskTitle = string.Empty;
+        }
+    }
+
+
+    private List<TodoItem> items = new()
+    {
+        new TodoItem { Title = "Learn Blazor", IsDone = false },
+        new TodoItem { Title = "Build a Blazor app", IsDone = false },
+        new TodoItem { Title = "Deploy the app", IsDone = false }
+    };
+}

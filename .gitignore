@@ -1,0 +1,36 @@
+# .NET
+*.exe
+*.dll
+*.pdb
+*.app
+*.log
+*.vs/
+bin/
+obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider
+.idea/
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# NuGet
+*.nupkg
+packages/
+
+# Entity Framework
+Migrations/
+
+# User secrets
+secrets.json
